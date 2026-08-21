@@ -50,10 +50,9 @@
             gap: 10px;
         }
 
-        /* Si la pantalla es chica (celulares), pasa a 2 columnas o 1 según prefieras */
         @media (max-width: 768px) {
             .grilla-directorio {
-                grid-template-columns: repeat(2, 1fr); /* 2 columnas en celulares medianos */
+                grid-template-columns: repeat(2, 1fr);
             }
             .header-guia h1 {
                 font-size: 1rem;
@@ -61,7 +60,7 @@
         }
         @media (max-width: 480px) {
             .grilla-directorio {
-                grid-template-columns: 1fr; /* 1 columna entera en celulares angostos */
+                grid-template-columns: 1fr;
             }
         }
 
@@ -191,7 +190,7 @@
                 <button class="btn-accion-mini" style="background:#bc6c25;" onclick="descargarVintage(1)">💾 Descargar HD</button>
             </div>
 
-            <!-- Casilleros Fijos y de Venta Express (3 al 10) -->
+            <!-- Casilleros Fijos y de Comercio Adherido (3 al 10) -->
             <script>
                 const guiasFijas = [
                     {titulo: "Café de la Costa", desc: "Descuento 15%"},
@@ -216,7 +215,7 @@
                                 <strong>ID:</strong> ${numID}<br>
                                 <span id="desc-txt-${i}"><strong>NOTA:</strong> ${guiasFijas[i].desc}</span>
                             </div>
-                            <input type="file" accept="image/*" onchange="subirAvisoVendido(event, ${i}, '${numID}')" title="Subir estampa vendida">
+                            <input type="file" accept="image/*" onchange="subirAvisoVendido(event, ${i}, '${numID}')" title="Subir estampa de comercio adherido">
                             <button class="btn-accion-mini" style="background:#8c7b6c;" onclick="descargarVendido('${guiasFijas[i].titulo}', '${numID}', ${i})">💾 Descargar</button>
                         </div>
                     `);
@@ -267,9 +266,9 @@
                         slot.innerText = '';
 
                         const caja = document.getElementById(`casilla-box-${index}`);
-                        caja.className = "comercio adherido";
-                        document.getElementById(`titulo-box-${index}`).innerText = "¡Aviso Vendido!";
-                        document.getElementById(`desc-txt-${index}`).innerHTML = "<strong>ESTADO:</strong> Registrado / OK";
+                        caja.className = "casilla vendida";
+                        document.getElementById(`titulo-box-${index}`).innerText = "Comercio Adherido";
+                        document.getElementById(`desc-txt-${index}`).innerHTML = "<strong>ESTADO:</strong> Activo / OK";
                     }
                     img.src = e.target.result;
                 }
@@ -373,18 +372,18 @@
                 ctx.fillText(titulo.toUpperCase(), 400, 150);
 
                 ctx.font = '20px "Courier Prime", monospace';
-                ctx.fillText("[ AVISO DISPONIBLE PARA GESTIÓN DE VENTA ]", 400, 220);
+                ctx.fillText("[ ESPACIO DISPONIBLE PARA COMERCIO ADHERIDO ]", 400, 220);
             }
 
             ctx.fillStyle = '#2c1810';
             ctx.font = '16px "Courier Prime", monospace';
             ctx.textAlign = 'center';
-            ctx.fillText(`ID DE REGISTRO: ${idReg} | TRANSACCIÓN OFICIAL VENDIDA`, 400, 500);
+            ctx.fillText(`ID DE REGISTRO: ${idReg} | COMERCIO ADHERIDO OFICIAL`, 400, 500);
 
             ctx.font = '14px "Special Elite", cursive';
             ctx.fillText("© 2026 VentaniYA! Cinemascopado — Comprobante de Colección", 400, 535);
 
-            dispararDescarga(canvas, `Comprobante_Venta_${idReg}.png`);
+            dispararDescarga(canvas, `Comercio_Adherido_${idReg}.png`);
         }
 
         function dispararDescarga(canvas, nombreArchivo) {
