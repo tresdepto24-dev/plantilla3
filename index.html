@@ -43,13 +43,11 @@
             margin: 5px 0 0 0;
             color: #5c3a21;
         }
-        /* Grilla adaptable: en PC 5 columnas, en Celular se adapta sola */
         .grilla-directorio {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 10px;
         }
-
         @media (max-width: 768px) {
             .grilla-directorio {
                 grid-template-columns: repeat(2, 1fr);
@@ -63,7 +61,6 @@
                 grid-template-columns: 1fr;
             }
         }
-
         .casilla {
             background: #fdfbf7;
             border: 2px solid #5c3a21;
@@ -161,29 +158,28 @@
             <p>Su Registro Histórico y Caja de Ahorros BonusCom</p>
         </div>
 
-        <!-- Grilla adaptable -->
         <div class="grilla-directorio">
             
-            <!-- Casillero Interactivo 1 -->
+            <!-- Casillero Interactivo 1: Vía del Milisegundo (Formato 24hs + Hash exacto) -->
             <div class="casilla interactiva-1">
                 <div class="casilla-titulo" style="color:#0077b6;">Vía del Milisegundo</div>
                 <div class="casilla-img" id="img-slot-0">[ Subir Foto ]</div>
                 <input type="text" id="text-0" placeholder="Mensaje en estampa...">
                 <div class="casilla-datos">
-                    <strong>ID:</strong> REF-2026-X01<br>
+                    <strong>ID:</strong> HASH-8F42-99B<br>
                     <strong>GEO:</strong> MAR DEL PLATA
                 </div>
                 <input type="file" accept="image/*" onchange="alojarImagen(event, 0)">
                 <button class="btn-accion-mini" style="background:#0077b6;" onclick="descargarMilisegundo(0)">💾 Descargar HD</button>
             </div>
 
-            <!-- Casillero Interactivo 2 -->
+            <!-- Casillero Interactivo 2: Sello Vintage Atómico VentaniYA! -->
             <div class="casilla interactiva-2">
                 <div class="casilla-titulo" style="color:#bc6c25;">VentaniYA! Universos</div>
                 <div class="casilla-img" id="img-slot-1">[ Subir Foto ]</div>
                 <input type="text" id="text-1" placeholder="Mensaje en estampa...">
                 <div class="casilla-datos">
-                    <strong>ID:</strong> REF-2026-X02<br>
+                    <strong>ID:</strong> HASH-3C19-10A<br>
                     <strong>GEO:</strong> MAR DEL PLATA
                 </div>
                 <input type="file" accept="image/*" onchange="alojarImagen(event, 1)">
@@ -204,7 +200,7 @@
                 ];
 
                 for(let i = 0; i < guiasFijas.length; i++) {
-                    let numID = "2026-X0" + (i + 3);
+                    let numID = "HASH-2026-FX" + (i + 3);
                     document.write(`
                         <div class="casilla" id="casilla-box-${i}">
                             <div class="casilla-titulo" id="titulo-box-${i}">Aviso Destacado</div>
@@ -276,46 +272,66 @@
             }
         }
 
+        // Generador de timestamp milimétrico de alta precisión 24hs
+        function obtenerTimestampCompleto() {
+            const ahora = new Date();
+            const anio = ahora.getFullYear();
+            const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+            const dia = String(ahora.getDate()).padStart(2, '0');
+            const horas = String(ahora.getHours()).padStart(2, '0');
+            const minutos = String(ahora.getMinutes()).padStart(2, '0');
+            const segundos = String(ahora.getSeconds()).padStart(2, '0');
+            const milisegundos = String(ahora.getMilliseconds()).padStart(3, '0');
+            return `${anio}-${mes}-${dia} | ${horas}:${minutos}:${segundos}.${milisegundos} HRS`;
+        }
+
+        // Generador de Hash criptográfico simulado profesional
+        function generarHashUnico(prefijo) {
+            const randomHex = Math.random().toString(16).substring(2, 10).toUpperCase();
+            return `HASH-${prefijo}-${randomHex}`;
+        }
+
         function descargarMilisegundo(index) {
             const imgUser = imagenesSubidas[index];
             if (!imgUser) { alert("Primero subí una foto en este casillero."); return; }
 
             const canvas = document.getElementById('canvas-output');
             const ctx = canvas.getContext('2d');
-            const ahora = new Date();
-            const timestamp = ahora.toLocaleDateString() + ' ' + ahora.toLocaleTimeString();
+            const tiempoExacto = obtenerTimestampCompleto();
+            const hashId = generarHashUnico('MILLI-24H');
             const msgUsuario = document.getElementById('text-0').value;
 
             ctx.fillStyle = '#000';
             ctx.fillRect(0, 0, 800, 600);
             ctx.drawImage(imgUser, 0, 0, 800, 600);
 
+            // Sello neón celeste con hora exacta en 24hs y milisegundos
             ctx.shadowBlur = 15;
             ctx.shadowColor = "#00f2ff";
             ctx.fillStyle = "#00f2ff";
-            ctx.font = 'bold 36px "Orbitron", sans-serif';
+            ctx.font = 'bold 32px "Orbitron", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText("VÍA DEL MILISEGUNDO", 400, 70);
+            ctx.fillText("VÍA DEL MILISEGUNDO", 400, 65);
 
-            ctx.font = '22px "Courier Prime", monospace';
-            ctx.fillText(timestamp, 400, 110);
+            ctx.font = '20px "Courier Prime", monospace';
+            ctx.fillText(tiempoExacto, 400, 105);
 
             if(msgUsuario) {
                 ctx.font = 'italic 18px "Courier Prime", monospace';
                 ctx.fillStyle = "#ffffff";
-                ctx.fillText(`"${msgUsuario}"`, 400, 150);
+                ctx.fillText(`"${msgUsuario}"`, 400, 145);
             }
 
-            ctx.font = '16px "Courier Prime", monospace';
+            ctx.font = '15px "Courier Prime", monospace';
             ctx.shadowBlur = 0;
             ctx.fillStyle = "#ffffff";
-            ctx.fillText("ID REGISTRO: REF-2026-X01-BC-MILLI", 400, 565);
+            ctx.fillText(`ID HASH DE CERTIFICACIÓN: ${hashId} | MAR DEL PLATA`, 400, 565);
 
             ctx.strokeStyle = "#00f2ff";
             ctx.lineWidth = 3;
             ctx.strokeRect(15, 15, 770, 570);
 
-            dispararDescarga(canvas, 'Estampa_Via_Milisegundo.png');
+            dispararDescarga(canvas, 'Estampa_Via_Milisegundo_Hash.png');
         }
 
         function descargarVintage(index) {
@@ -324,37 +340,43 @@
 
             const canvas = document.getElementById('canvas-output');
             const ctx = canvas.getContext('2d');
-            const ahora = new Date().toLocaleDateString();
+            const tiempoExacto = obtenerTimestampCompleto();
+            const hashId = generarHashUnico('ATOM-VINT');
             const msgUsuario = document.getElementById('text-1').value;
 
             ctx.fillStyle = '#f4ebd0';
             ctx.fillRect(0, 0, 800, 600);
-            ctx.drawImage(imgUser, 50, 45, 700, 390);
+            ctx.drawImage(imgUser, 50, 45, 700, 370);
 
             ctx.strokeStyle = '#5c3a21';
             ctx.lineWidth = 6;
             ctx.strokeRect(35, 30, 730, 540);
 
+            // Sello Atómico Oficial con línea de tiempo completa
             ctx.fillStyle = '#2c1810';
-            ctx.font = 'bold 22px "Special Elite", cursive';
+            ctx.font = 'bold 20px "Special Elite", cursive';
             ctx.textAlign = 'center';
-            ctx.fillText("VENTANIYA! — AL UNIVERSO DE OTROS MUNDOS", 400, 465);
+            ctx.fillText("VENTANIYA! — MAR DEL PLATA (SELLO ATÓMICO)", 400, 445);
+
+            ctx.font = '17px "Courier Prime", monospace';
+            ctx.fillText(`CRONOLOGÍA: ${tiempoExacto}`, 400, 475);
 
             if(msgUsuario) {
-                ctx.font = 'italic 18px "Courier Prime", monospace';
-                ctx.fillText(`"${msgUsuario}"`, 400, 500);
+                ctx.font = 'italic 16px "Courier Prime", monospace';
+                ctx.fillText(`"${msgUsuario}"`, 400, 505);
             }
 
-            ctx.font = '15px "Courier Prime", monospace';
-            ctx.fillText(`REGISTRO: REF-2026-X02 | FECHA: ${ahora}`, 400, 540);
+            ctx.font = '14px "Courier Prime", monospace';
+            ctx.fillText(`HASH DE REGISTRO: ${hashId}`, 400, 540);
 
-            dispararDescarga(canvas, 'Estampa_VentaniYA_Universo.png');
+            dispararDescarga(canvas, 'Estampa_VentaniYA_Atomico.png');
         }
 
         function descargarVendido(titulo, idReg, index) {
             const canvas = document.getElementById('canvas-output');
             const ctx = canvas.getContext('2d');
             const imgVendido = imagenesVendidas[index];
+            const tiempoExacto = obtenerTimestampCompleto();
 
             ctx.fillStyle = '#f4ebd0';
             ctx.fillRect(0, 0, 800, 600);
@@ -364,24 +386,24 @@
             ctx.strokeRect(40, 40, 720, 520);
 
             if (imgVendido) {
-                ctx.drawImage(imgVendido, 80, 90, 640, 390);
+                ctx.drawImage(imgVendido, 80, 85, 640, 370);
             } else {
                 ctx.fillStyle = '#2c1810';
-                ctx.font = 'bold 32px "Special Elite", cursive';
+                ctx.font = 'bold 30px "Special Elite", cursive';
                 ctx.textAlign = 'center';
                 ctx.fillText(titulo.toUpperCase(), 400, 150);
 
-                ctx.font = '20px "Courier Prime", monospace';
+                ctx.font = '18px "Courier Prime", monospace';
                 ctx.fillText("[ ESPACIO DISPONIBLE PARA COMERCIO ADHERIDO ]", 400, 220);
             }
 
             ctx.fillStyle = '#2c1810';
-            ctx.font = '16px "Courier Prime", monospace';
+            ctx.font = '15px "Courier Prime", monospace';
             ctx.textAlign = 'center';
-            ctx.fillText(`ID DE REGISTRO: ${idReg} | COMERCIO ADHERIDO OFICIAL`, 400, 500);
+            ctx.fillText(`ID HASH: ${idReg} | ${tiempoExacto} | MAR DEL PLATA`, 400, 490);
 
-            ctx.font = '14px "Special Elite", cursive';
-            ctx.fillText("© 2026 VentaniYA! Cinemascopado — Comprobante de Colección", 400, 535);
+            ctx.font = '13px "Special Elite", cursive';
+            ctx.fillText("© 2026 VentaniYA! Cinemascopado — Comprobante Atómico Oficial", 400, 530);
 
             dispararDescarga(canvas, `Comercio_Adherido_${idReg}.png`);
         }
